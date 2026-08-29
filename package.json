@@ -1,0 +1,8 @@
+{
+  "name": "codebuddy",
+  "version": "2.141.0",
+  "private": true,
+  "dependencies": {
+    "@tencent-ai/codebuddy-code": "^2.141.0"
+  }
+}
