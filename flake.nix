@@ -18,7 +18,7 @@
     packages = forAllSystems (system: let
       pkgs = import nixpkgs {
         inherit system;
-        config.allowUnfree = true; # codebuddy-code license is unfree
+        config.allowUnfree = true;
       };
     in {
       default = pkgs.buildNpmPackage {
@@ -30,12 +30,8 @@
 
         npmDepsHash = "sha256-lNcuxIKndHU+SmqvTC3bniEq88mCoPWTOWJbKwQTkKY=";
 
-        # The wrapper repo has no build script; @tencent-ai/codebuddy-code
-        # ships prebuilt, self-contained bundles.
         dontNpmBuild = true;
 
-        # Patch prebuilt native artifacts: @lydell/node-pty prebuilds
-        # (pty.node) and vendored ripgrep binaries (rg, ripgrep.node).
         nativeBuildInputs = [pkgs.autoPatchelfHook];
         buildInputs = [
           pkgs.libgcc # libgcc_s.so.1
@@ -52,6 +48,9 @@
           done
           makeWrapper "${pkgs.lib.getExe pkgs.nodejs_22}" "$out/bin/cbc-prewarm" \
             --add-flags "$pkgdir/bin/cbc-prewarm"
+
+
+          ln -s "$pkgdir/dist" "$out/dist" 
         '';
 
         meta = {
